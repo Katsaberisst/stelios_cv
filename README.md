@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stelios Katsaberis — Portfolio & CV
 
-## Getting Started
+Personal one-page portfolio and printable single-page A4 CV built with Next.js (App Router), TypeScript, and Tailwind CSS.
 
-First, run the development server:
+No database, no runtime API calls, and no contact form. All profile content lives in one typed file: [`src/data/profile.ts`](src/data/profile.ts).
+
+## Routes
+
+- `/` — One-page portfolio (Hero, About, Skills, Projects, Experience, Education & Languages, Contact)
+- `/cv` — Printable single-page A4 CV using the same data source
+- `/sitemap.xml` — Generated sitemap
+- `/robots.txt` — Crawler rules
+- `/opengraph-image` — Generated OpenGraph social card
+- `/icon.svg` — SVG monogram favicon
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Checks Before Deploying
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-## Learn More
+## Before Going Live
 
-To learn more about Next.js, take a look at the following resources:
+1. Export the `/cv` page (or your final PDF CV) and place it at `public/cv.pdf` so the **Download CV (PDF)** buttons work.
+2. Confirm permission from the three local business owners before adding live URLs for Project 2 in `src/data/profile.ts`.
+3. Confirm the end year of the B.Sc. Digital Systems degree in `src/data/profile.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub (e.g. a new repository under `https://github.com/Katsaberisst`).
+2. Sign in to [Vercel](https://vercel.com) and click **Add New → Project**.
+3. Import the repository — Vercel automatically detects Next.js.
+4. Keep the default build settings (`npm run build`, output directory `.next`). No environment variables are required.
+5. Click **Deploy**.
+6. Once deployed, confirm the production URL matches `profile.siteUrl` (`https://katsaberis-cv.vercel.app`) in `src/data/profile.ts`.
